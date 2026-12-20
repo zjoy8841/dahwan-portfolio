@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" width="560" height="500" role="img" aria-label="기획 자동화 흐름 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:2}
+.ph2{fill:#edebe5}
+.ar{stroke:#b0aca2;stroke-width:2.5;fill:none}
+</style></defs>
+<rect width="560" height="500" fill="#f7f6f2"/>
+
+<rect class="pnl" x="70" y="46" width="420" height="98" rx="16"/>
+<text class="f mut" x="280" y="90" font-size="30" font-weight="600" text-anchor="middle">기획 의도 · 스펙</text>
+<rect class="ph2" x="150" y="106" width="260" height="12" rx="6"/>
+
+<path class="ar" d="M280 152v34"/><path class="ar" d="M270 178l10 12 10-12"/>
+
+<rect x="70" y="198" width="420" height="104" rx="16" fill="#ebf2f4" stroke="#9dbfc8" stroke-width="2.5"/>
+<text class="f" x="280" y="248" font-size="36" font-weight="800" fill="#2a6070" text-anchor="middle">Claude Code</text>
+<text class="f mut" x="280" y="280" font-size="25" text-anchor="middle">LLM Wiki 기준 문서</text>
+
+<path class="ar" d="M280 310v34"/><path class="ar" d="M270 336l10 12 10-12"/>
+
+<rect class="pnl" x="70" y="356" width="420" height="112" rx="16"/>
+<g>
+  <rect x="96" y="380" width="120" height="66" rx="9" fill="#f2f1ec" stroke="#e4e2db" stroke-width="1.5"/>
+  <rect x="106" y="392" width="60" height="9" rx="4.5" fill="#c4c1b8"/>
+  <rect x="106" y="408" width="96" height="7" rx="3.5" fill="#e6e3db"/>
+  <rect x="106" y="421" width="76" height="7" rx="3.5" fill="#e6e3db"/>
+  <rect x="106" y="434" width="88" height="7" rx="3.5" fill="#e6e3db"/>
+</g>
+<text class="f ink" x="238" y="404" font-size="29" font-weight="700">와이어프레임</text>
+<text class="f dim" x="238" y="436" font-size="24">→ Figma 연동</text>
+</svg>

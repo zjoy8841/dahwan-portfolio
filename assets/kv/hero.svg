@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="기획 산출물 워크스페이스 도식">
+<defs>
+  <style>
+    .f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+    .ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+    .pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+    .sub{fill:#f2f1ec;stroke:#e4e2db;stroke-width:1}
+    .ph{fill:#c9c6bd}.ph2{fill:#e0ddd5}
+    .ln{stroke:#cfccc3;stroke-width:1.5;fill:none}
+  </style>
+</defs>
+<rect width="1600" height="900" fill="#f7f6f2"/>
+
+<!-- faint grid, right side only -->
+<g opacity=".5">
+  <path d="M760 0V900M920 0V900M1080 0V900M1240 0V900M1400 0V900M1560 0V900" stroke="#eae8e2" stroke-width="1"/>
+  <path d="M760 140H1600M760 300H1600M760 460H1600M760 620H1600M760 780H1600" stroke="#eae8e2" stroke-width="1"/>
+</g>
+
+<!-- BACK: flow diagram board -->
+<g transform="translate(1090,132)">
+  <rect class="pnl" x="0" y="0" width="396" height="286" rx="16"/>
+  <text class="f mut" x="24" y="34" font-size="17" font-weight="600">서비스 플로우</text>
+  <path class="ln" d="M78 96h64M242 96h64M110 124v56M110 180h190"/>
+  <g>
+    <rect class="sub" x="24" y="74" width="54" height="44" rx="9"/>
+    <rect class="sub" x="142" y="74" width="100" height="44" rx="9"/>
+    <rect x="306" y="74" width="70" height="44" rx="9" fill="#e8f0f2" stroke="#a3c0c8" stroke-width="1.5"/>
+    <rect class="sub" x="300" y="158" width="76" height="44" rx="9"/>
+    <rect class="sub" x="180" y="158" width="76" height="44" rx="9"/>
+  </g>
+  <text class="f dim" x="51" y="101" font-size="13" text-anchor="middle">진입</text>
+  <text class="f mut" x="192" y="101" font-size="13" text-anchor="middle">조건 분기</text>
+  <text class="f" x="341" y="101" font-size="13" fill="#2a6070" text-anchor="middle">완료</text>
+  <text class="f dim" x="218" y="185" font-size="13" text-anchor="middle">예외</text>
+  <text class="f dim" x="338" y="185" font-size="13" text-anchor="middle">복구</text>
+  <path class="ln" d="M24 234h352" stroke="#c9c6bd"/>
+  <rect class="ph2" x="24" y="250" width="230" height="10" rx="5"/>
+  <rect class="ph2" x="24" y="268" width="150" height="10" rx="5"/>
+</g>
+
+<!-- MIDDLE: wireframe screen -->
+<g transform="translate(830,236)">
+  <rect class="pnl" x="0" y="0" width="440" height="330" rx="16"/>
+  <path class="ln" d="M0 44h440" stroke="#e4e2db"/>
+  <circle cx="26" cy="22" r="4.5" fill="#cfccc3"/><circle cx="44" cy="22" r="4.5" fill="#cfccc3"/><circle cx="62" cy="22" r="4.5" fill="#cfccc3"/>
+  <rect class="ph2" x="88" y="14" width="180" height="16" rx="8"/>
+  <!-- nav -->
+  <rect class="ph" x="24" y="66" width="56" height="12" rx="6"/>
+  <rect class="ph2" x="92" y="66" width="44" height="12" rx="6"/>
+  <rect class="ph2" x="148" y="66" width="44" height="12" rx="6"/>
+  <rect class="ph2" x="204" y="66" width="44" height="12" rx="6"/>
+  <rect x="356" y="62" width="60" height="20" rx="10" fill="#e8f0f2" stroke="#a3c0c8"/>
+  <!-- hero block -->
+  <rect class="sub" x="24" y="100" width="392" height="94" rx="10"/>
+  <rect class="ph" x="44" y="122" width="150" height="14" rx="7"/>
+  <rect class="ph2" x="44" y="146" width="230" height="10" rx="5"/>
+  <rect class="ph2" x="44" y="164" width="180" height="10" rx="5"/>
+  <!-- 3 cards -->
+  <rect class="sub" x="24" y="212" width="120" height="86" rx="10"/>
+  <rect class="sub" x="160" y="212" width="120" height="86" rx="10"/>
+  <rect class="sub" x="296" y="212" width="120" height="86" rx="10"/>
+  <rect class="ph2" x="40" y="230" width="76" height="10" rx="5"/>
+  <rect class="ph2" x="176" y="230" width="76" height="10" rx="5"/>
+  <rect class="ph2" x="312" y="230" width="76" height="10" rx="5"/>
+  <path class="ln" d="M40 258h88M176 258h88M312 258h88" stroke="#dedbd3"/>
+  <path class="ln" d="M40 276h60M176 276h60M312 276h60" stroke="#dedbd3"/>
+</g>
+
+<!-- FRONT: spec document -->
+<g transform="translate(1052,470)">
+  <rect class="pnl" x="0" y="0" width="368" height="300" rx="16"/>
+  <text class="f ink" x="26" y="40" font-size="18" font-weight="700">요구사항 정의</text>
+  <text class="f dim" x="26" y="64" font-size="13">spec.md · 단일 기준 문서</text>
+  <path class="ln" d="M26 84h316" stroke="#e4e2db"/>
+  <g>
+    <rect x="26" y="102" width="16" height="16" rx="4" fill="#e8f0f2" stroke="#9dbfc8" stroke-width="1.5"/>
+    <path d="M30 110l3.5 3.5L38 106" stroke="#2a6070" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect class="ph" x="56" y="105" width="180" height="11" rx="5.5"/>
+  </g>
+  <g>
+    <rect x="26" y="140" width="16" height="16" rx="4" fill="#e8f0f2" stroke="#9dbfc8" stroke-width="1.5"/>
+    <path d="M30 148l3.5 3.5L38 144" stroke="#2a6070" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect class="ph" x="56" y="143" width="230" height="11" rx="5.5"/>
+  </g>
+  <g>
+    <rect x="26" y="178" width="16" height="16" rx="4" fill="#f2f1ec" stroke="#cfccc3" stroke-width="1.5"/>
+    <rect class="ph2" x="56" y="181" width="150" height="11" rx="5.5"/>
+  </g>
+  <g>
+    <rect x="26" y="216" width="16" height="16" rx="4" fill="#f2f1ec" stroke="#cfccc3" stroke-width="1.5"/>
+    <rect class="ph2" x="56" y="219" width="200" height="11" rx="5.5"/>
+  </g>
+  <path class="ln" d="M26 254h316" stroke="#c9c6bd"/>
+  <rect x="26" y="266" width="78" height="22" rx="11" fill="#edf2ee" stroke="#a9c0b0"/>
+  <text class="f" x="65" y="281" font-size="12" fill="#4e6e5d" text-anchor="middle">화면설계</text>
+  <rect x="114" y="266" width="66" height="22" rx="11" fill="#f2f1ec" stroke="#c4c1b8"/>
+  <text class="f dim" x="147" y="281" font-size="12" text-anchor="middle">정책</text>
+  <rect x="190" y="266" width="66" height="22" rx="11" fill="#f2f1ec" stroke="#c4c1b8"/>
+  <text class="f dim" x="223" y="281" font-size="12" text-anchor="middle">이슈</text>
+</g>
+
+<!-- connector accents -->
+<g opacity=".9">
+  <path d="M1090 275h-38" stroke="#2a6070" stroke-width="1.5" fill="none" opacity=".55"/>
+  <circle cx="1090" cy="275" r="3.5" fill="#2a6070"/>
+  <path d="M1052 566h-58" stroke="#4e6e5d" stroke-width="1.5" fill="none" opacity=".5"/>
+  <circle cx="1052" cy="566" r="3.5" fill="#4e6e5d"/>
+</g>
+</svg>

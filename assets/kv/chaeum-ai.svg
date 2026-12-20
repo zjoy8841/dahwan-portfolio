@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="교사용 생성형 AI 모델 구성 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+.sub{fill:#f2f1ec;stroke:#e4e2db;stroke-width:1}
+.ph{fill:#c9c6bd}.ph2{fill:#e0ddd5}
+.ar{stroke:#b0aca2;stroke-width:2.5;fill:none}
+</style></defs>
+<rect width="800" height="500" fill="#f7f6f2"/>
+<text class="f mut" x="44" y="50" font-size="20" font-weight="600">교사용 생성형 AI · 자체 모델 구성</text>
+
+<!-- teacher chat panel -->
+<g>
+  <rect class="pnl" x="44" y="76" width="340" height="384" rx="14"/>
+  <path d="M44 116h340" stroke="#e4e2db" stroke-width="1.5"/>
+  <circle cx="68" cy="96" r="4.5" fill="#cfccc3"/><circle cx="86" cy="96" r="4.5" fill="#cfccc3"/><circle cx="104" cy="96" r="4.5" fill="#cfccc3"/>
+  <text class="f dim" x="128" y="101" font-size="13">수업 준비 도우미</text>
+
+  <rect x="168" y="136" width="196" height="46" rx="12" fill="#ebf2f4" stroke="#9dbfc8"/>
+  <text class="f" x="184" y="164" font-size="14" fill="#2a6070">세종대왕 수업자료 만들어 줘</text>
+
+  <rect class="sub" x="64" y="198" width="250" height="118" rx="12"/>
+  <rect class="ph" x="82" y="216" width="120" height="11" rx="5.5"/>
+  <rect class="ph2" x="82" y="238" width="210" height="9" rx="4.5"/>
+  <rect class="ph2" x="82" y="255" width="190" height="9" rx="4.5"/>
+  <rect class="ph2" x="82" y="272" width="200" height="9" rx="4.5"/>
+  <rect x="82" y="290" width="64" height="16" rx="8" fill="#edf2ee" stroke="#a9c0b0"/>
+  <text class="f" x="114" y="302" font-size="10" fill="#4e6e5d" text-anchor="middle">교과서 근거</text>
+
+  <text class="f dim" x="64" y="342" font-size="13">생성 결과물</text>
+  <g>
+    <rect class="sub" x="64" y="354" width="92" height="86" rx="10"/>
+    <text class="f ink" x="110" y="404" font-size="16" font-weight="700" text-anchor="middle">PPT</text>
+    <rect class="sub" x="168" y="354" width="92" height="86" rx="10"/>
+    <text class="f ink" x="214" y="404" font-size="16" font-weight="700" text-anchor="middle">HWPX</text>
+    <rect class="sub" x="272" y="354" width="92" height="86" rx="10"/>
+    <text class="f ink" x="318" y="404" font-size="16" font-weight="700" text-anchor="middle">수업안</text>
+  </g>
+</g>
+
+<!-- model stack -->
+<path class="ar" d="M396 268h34"/><path class="ar" d="M420 258l12 10-12 10"/>
+
+<g>
+  <rect x="444" y="76" width="312" height="110" rx="14" fill="#ebf2f4" stroke="#9dbfc8" stroke-width="2"/>
+  <text class="f dim" x="466" y="106" font-size="13">답변 생성</text>
+  <text class="f" x="466" y="142" font-size="28" font-weight="800" fill="#2a6070">Gemma 3</text>
+  <text class="f mut" x="466" y="168" font-size="14">추가 학습 · 자체 서버 운영</text>
+</g>
+<g>
+  <rect class="pnl" x="444" y="202" width="148" height="110" rx="12"/>
+  <rect x="444" y="222" width="3" height="70" rx="1.5" fill="#4e6e5d"/>
+  <text class="f ink" x="464" y="248" font-size="17" font-weight="700">교과서 RAG</text>
+  <text class="f dim" x="464" y="274" font-size="13">근거 검색</text>
+  <text class="f dim" x="464" y="294" font-size="13">출처 표시</text>
+</g>
+<g>
+  <rect class="pnl" x="608" y="202" width="148" height="110" rx="12"/>
+  <rect x="608" y="222" width="3" height="70" rx="1.5" fill="#4e6e5d"/>
+  <text class="f ink" x="628" y="248" font-size="17" font-weight="700">Qwen</text>
+  <text class="f dim" x="628" y="274" font-size="13">이미지 처리</text>
+  <text class="f dim" x="628" y="294" font-size="13">안전 검사</text>
+</g>
+<g>
+  <rect class="pnl" x="444" y="328" width="312" height="132" rx="12"/>
+  <text class="f mut" x="466" y="360" font-size="15" font-weight="700">AI 기획 체크리스트</text>
+  <g font-size="13">
+    <rect x="466" y="378" width="14" height="14" rx="3" fill="#2a6070"/><text class="f mut" x="490" y="390">할루시네이션 · 근거 확인</text>
+    <rect x="466" y="402" width="14" height="14" rx="3" fill="#2a6070"/><text class="f mut" x="490" y="414">응답 품질 · 성능 기준</text>
+    <rect x="466" y="426" width="14" height="14" rx="3" fill="#2a6070"/><text class="f mut" x="490" y="438">AI 보안대책 · 전수 검수</text>
+  </g>
+</g>
+</svg>

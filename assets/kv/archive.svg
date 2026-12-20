@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" role="img" aria-label="경력 타임라인 배경 패턴">
+<rect width="1600" height="700" fill="#f7f6f2"/>
+
+<g opacity=".7">
+  <path d="M0 90H1600M0 230H1600M0 370H1600M0 510H1600M0 650H1600" stroke="#dedbd3" stroke-width="1"/>
+  <path d="M120 0V700M300 0V700M480 0V700M660 0V700M840 0V700M1020 0V700M1200 0V700M1380 0V700" stroke="#dedbd3" stroke-width="1"/>
+</g>
+
+<g>
+  <path d="M80 350H1520" stroke="#bdb9b0" stroke-width="2"/>
+  <g fill="#aeaaa0">
+    <rect x="80" y="336" width="2" height="28" rx="1"/>
+    <rect x="320" y="336" width="2" height="28" rx="1"/>
+    <rect x="560" y="336" width="2" height="28" rx="1"/>
+    <rect x="800" y="336" width="2" height="28" rx="1"/>
+    <rect x="1040" y="336" width="2" height="28" rx="1"/>
+    <rect x="1280" y="336" width="2" height="28" rx="1"/>
+    <rect x="1519" y="336" width="2" height="28" rx="1"/>
+  </g>
+  <g>
+    <circle cx="81" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="321" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="561" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="801" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="1041" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="1281" cy="350" r="6" fill="#f7f6f2" stroke="#9b978d" stroke-width="2"/>
+    <circle cx="1520" cy="350" r="7" fill="#f7f6f2" stroke="#a3c0c8" stroke-width="2.5"/>
+  </g>
+</g>
+
+<g opacity=".5">
+  <path d="M81 350V262M321 350V282M561 350V246M801 350V292M1041 350V254M1281 350V276M1520 350V226" stroke="#cbc7be" stroke-width="1.5"/>
+  <rect x="52" y="236" width="120" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="292" y="256" width="96" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="532" y="220" width="140" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="772" y="266" width="110" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="1012" y="228" width="132" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="1252" y="250" width="104" height="22" rx="6" fill="#ffffff" stroke="#bdb9b0"/>
+  <rect x="1450" y="200" width="140" height="22" rx="6" fill="#ffffff" stroke="#a3c0c8"/>
+</g>
+
+<g opacity=".55">
+  <path d="M81 350V430M321 350V402M561 350V444M801 350V414M1041 350V438M1281 350V396M1520 350V450" stroke="#cbc7be" stroke-width="1.5"/>
+  <rect x="52" y="430" width="86" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="292" y="402" width="112" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="532" y="444" width="94" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="772" y="414" width="126" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="1012" y="438" width="88" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="1252" y="396" width="118" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+  <rect x="1450" y="450" width="100" height="16" rx="5" fill="#faf9f6" stroke="#cbc7be"/>
+</g>
+</svg>

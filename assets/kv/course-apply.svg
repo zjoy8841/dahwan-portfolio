@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="공동교육과정 수강신청 화면설계 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+.sub{fill:#f2f1ec;stroke:#e4e2db;stroke-width:1}
+.ph{fill:#c9c6bd}.ph2{fill:#e0ddd5}
+</style></defs>
+<rect width="800" height="500" fill="#f7f6f2"/>
+<text class="f mut" x="44" y="50" font-size="20" font-weight="600">공동교육과정 수강신청 · FO/BO 설계</text>
+
+<g>
+  <rect class="pnl" x="44" y="76" width="470" height="384" rx="14"/>
+  <path d="M44 116h470" stroke="#e4e2db" stroke-width="1.5"/>
+  <circle cx="68" cy="96" r="4.5" fill="#cfccc3"/><circle cx="86" cy="96" r="4.5" fill="#cfccc3"/><circle cx="104" cy="96" r="4.5" fill="#cfccc3"/>
+  <rect class="ph2" x="128" y="88" width="200" height="16" rx="8"/>
+
+  <rect class="sub" x="68" y="136" width="422" height="40" rx="10"/>
+  <rect class="ph" x="86" y="150" width="90" height="12" rx="6"/>
+  <rect x="404" y="144" width="70" height="24" rx="12" fill="#edf2ee" stroke="#a9c0b0"/>
+  <text class="f" x="439" y="160" font-size="12" fill="#4e6e5d" text-anchor="middle">검색</text>
+
+  <g font-size="12">
+    <rect x="68" y="190" width="422" height="30" rx="6" fill="#f2f1ec"/>
+    <text class="f dim" x="86" y="210">과목</text><text class="f dim" x="236" y="210">개설 학교</text><text class="f dim" x="360" y="210">정원</text><text class="f dim" x="430" y="210">신청</text>
+  </g>
+  <g>
+    <path d="M68 260h422M68 300h422M68 340h422M68 380h422" stroke="#ece9e2"/>
+    <rect class="ph" x="86" y="235" width="110" height="10" rx="5"/><rect class="ph2" x="236" y="235" width="80" height="10" rx="5"/><rect class="ph2" x="360" y="235" width="40" height="10" rx="5"/>
+    <rect x="420" y="230" width="54" height="20" rx="10" fill="#2a6070"/><text class="f" x="447" y="244" font-size="11" fill="#fff" text-anchor="middle">신청</text>
+    <rect class="ph" x="86" y="275" width="90" height="10" rx="5"/><rect class="ph2" x="236" y="275" width="70" height="10" rx="5"/><rect class="ph2" x="360" y="275" width="40" height="10" rx="5"/>
+    <rect x="420" y="270" width="54" height="20" rx="10" fill="#e0ddd5"/><text class="f" x="447" y="284" font-size="11" fill="#8b939d" text-anchor="middle">마감</text>
+    <rect class="ph" x="86" y="315" width="120" height="10" rx="5"/><rect class="ph2" x="236" y="315" width="86" height="10" rx="5"/><rect class="ph2" x="360" y="315" width="40" height="10" rx="5"/>
+    <rect x="420" y="310" width="54" height="20" rx="10" fill="#2a6070"/><text class="f" x="447" y="324" font-size="11" fill="#fff" text-anchor="middle">신청</text>
+    <rect class="ph" x="86" y="355" width="100" height="10" rx="5"/><rect class="ph2" x="236" y="355" width="76" height="10" rx="5"/><rect class="ph2" x="360" y="355" width="40" height="10" rx="5"/>
+    <rect x="420" y="350" width="54" height="20" rx="10" fill="#2a6070"/><text class="f" x="447" y="364" font-size="11" fill="#fff" text-anchor="middle">신청</text>
+  </g>
+  <rect x="68" y="398" width="422" height="42" rx="10" fill="#ebf2f4" stroke="#9dbfc8"/>
+  <text class="f" x="86" y="424" font-size="13" fill="#2a6070">학기당 1과목 · 위계 과목 · 재수강 제한 규칙 적용</text>
+</g>
+
+<text class="f mut" x="540" y="96" font-size="16" font-weight="700">SI 산출물</text>
+<g>
+  <rect class="pnl" x="540" y="108" width="216" height="96" rx="12"/>
+  <rect x="540" y="128" width="3" height="56" rx="1.5" fill="#4e6e5d"/>
+  <text class="f ink" x="562" y="146" font-size="18" font-weight="700">화면설계서</text>
+  <text class="f dim" x="562" y="172" font-size="14">FO 68쪽 · BO 111쪽</text>
+</g>
+<g>
+  <rect class="pnl" x="540" y="220" width="216" height="96" rx="12"/>
+  <rect x="540" y="240" width="3" height="56" rx="1.5" fill="#4e6e5d"/>
+  <text class="f ink" x="562" y="258" font-size="18" font-weight="700">단위테스트</text>
+  <text class="f dim" x="562" y="284" font-size="14">194건 · 결함 27건</text>
+</g>
+<g>
+  <rect class="pnl" x="540" y="332" width="216" height="96" rx="12"/>
+  <rect x="540" y="352" width="3" height="56" rx="1.5" fill="#4e6e5d"/>
+  <text class="f ink" x="562" y="370" font-size="18" font-weight="700">사용자 매뉴얼</text>
+  <text class="f dim" x="562" y="396" font-size="14">4종 · 총 177장</text>
+</g>
+</svg>

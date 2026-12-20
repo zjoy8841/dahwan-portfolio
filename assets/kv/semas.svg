@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="소상공인 지수 대시보드와 데이터 파이프라인 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+.spark{fill:none;stroke:#96928a;stroke-width:2}
+.ar{stroke:#b0aca2;stroke-width:2;fill:none}
+</style></defs>
+<rect width="800" height="500" fill="#f7f6f2"/>
+<text class="f mut" x="44" y="50" font-size="20" font-weight="600">속보성 지수 대시보드 · 원천데이터 파이프라인</text>
+
+<g>
+  <rect class="pnl" x="44" y="76" width="224" height="152" rx="14"/>
+  <text class="f dim" x="68" y="106" font-size="15">휴폐업 지수</text>
+  <text class="f ink" x="68" y="150" font-size="40" font-weight="800">40</text>
+  <rect x="152" y="124" width="60" height="24" rx="12" fill="#faf3e2" stroke="#d9c79a" stroke-width="1.5"/>
+  <text class="f" x="182" y="141" font-size="13" fill="#8a6a1e" text-anchor="middle">주의</text>
+  <path class="spark" d="M68 202l26-12 26 8 26-18 26 6 26-14 26-4"/>
+</g>
+<g>
+  <rect class="pnl" x="288" y="76" width="224" height="152" rx="14"/>
+  <text class="f dim" x="312" y="106" font-size="15">금융 지수</text>
+  <text class="f ink" x="312" y="150" font-size="40" font-weight="800">62</text>
+  <rect x="396" y="124" width="60" height="24" rx="12" fill="#eaf3ee" stroke="#a8cbb8" stroke-width="1.5"/>
+  <text class="f" x="426" y="141" font-size="13" fill="#2c6e4c" text-anchor="middle">양호</text>
+  <path class="spark" d="M312 206l26-8 26-10 26 4 26-14 26-8 26-10"/>
+</g>
+<g>
+  <rect class="pnl" x="532" y="76" width="224" height="152" rx="14"/>
+  <text class="f dim" x="556" y="106" font-size="15">매출 지수</text>
+  <text class="f ink" x="556" y="150" font-size="40" font-weight="800">28</text>
+  <rect x="640" y="124" width="60" height="24" rx="12" fill="#fbecec" stroke="#e0b5b5" stroke-width="1.5"/>
+  <text class="f" x="670" y="141" font-size="13" fill="#a2444c" text-anchor="middle">위험</text>
+  <path class="spark" d="M556 190l26 10 26-4 26 14 26-2 26 12 26 6"/>
+</g>
+
+<text class="f dim" x="44" y="278" font-size="15" font-weight="600">원천데이터 4단계 파이프라인</text>
+<g>
+  <rect class="pnl" x="44" y="294" width="160" height="86" rx="13"/>
+  <text class="f" x="124" y="332" font-size="22" font-weight="700" fill="#4e6e5d" text-anchor="middle">수집</text>
+  <text class="f dim" x="124" y="358" font-size="14" text-anchor="middle">원천 적재</text>
+</g>
+<path class="ar" d="M212 337h20m-8-6l8 6-8 6"/>
+<g>
+  <rect class="pnl" x="240" y="294" width="160" height="86" rx="13"/>
+  <text class="f" x="320" y="332" font-size="22" font-weight="700" fill="#4e6e5d" text-anchor="middle">정제</text>
+  <text class="f dim" x="320" y="358" font-size="14" text-anchor="middle">검증 · 표준화</text>
+</g>
+<path class="ar" d="M408 337h20m-8-6l8 6-8 6"/>
+<g>
+  <rect class="pnl" x="436" y="294" width="160" height="86" rx="13"/>
+  <text class="f" x="516" y="332" font-size="22" font-weight="700" fill="#4e6e5d" text-anchor="middle">지표화</text>
+  <text class="f dim" x="516" y="358" font-size="14" text-anchor="middle">지수 산출</text>
+</g>
+<path class="ar" d="M604 337h20m-8-6l8 6-8 6"/>
+<g>
+  <rect class="pnl" x="632" y="294" width="124" height="86" rx="13"/>
+  <text class="f" x="694" y="332" font-size="22" font-weight="700" fill="#4e6e5d" text-anchor="middle">공개</text>
+  <text class="f dim" x="694" y="358" font-size="14" text-anchor="middle">승인 후 제공</text>
+</g>
+
+<g opacity=".85">
+  <text class="f dim" x="44" y="424" font-size="14">연구데이터 다운로드 승인</text>
+  <rect x="212" y="406" width="72" height="26" rx="13" fill="#f2f1ec" stroke="#c4c1b8" stroke-width="1.5"/>
+  <text class="f dim" x="248" y="424" font-size="13" text-anchor="middle">신청</text>
+  <path class="ar" d="M292 419h16m-6-5l6 5-6 5"/>
+  <rect x="316" y="406" width="72" height="26" rx="13" fill="#f2f1ec" stroke="#c4c1b8" stroke-width="1.5"/>
+  <text class="f dim" x="352" y="424" font-size="13" text-anchor="middle">검토</text>
+  <path class="ar" d="M396 419h16m-6-5l6 5-6 5"/>
+  <rect x="420" y="406" width="72" height="26" rx="13" fill="#edf2ee" stroke="#a9c0b0" stroke-width="1.5"/>
+  <text class="f" x="456" y="424" font-size="13" fill="#4e6e5d" text-anchor="middle">승인</text>
+</g>
+</svg>

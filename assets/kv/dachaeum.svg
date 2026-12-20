@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="교육 플랫폼 AI 맞춤학습 화면 기획 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+.sub{fill:#f2f1ec;stroke:#e4e2db;stroke-width:1}
+.ph{fill:#c9c6bd}.ph2{fill:#e0ddd5}
+</style></defs>
+<rect width="800" height="500" fill="#f7f6f2"/>
+<text class="f mut" x="44" y="50" font-size="20" font-weight="600">AI 맞춤학습 · 화면기획 PL</text>
+
+<g>
+  <rect class="pnl" x="44" y="76" width="470" height="384" rx="14"/>
+  <path d="M44 116h470" stroke="#e4e2db" stroke-width="1.5"/>
+  <circle cx="68" cy="96" r="4.5" fill="#cfccc3"/><circle cx="86" cy="96" r="4.5" fill="#cfccc3"/><circle cx="104" cy="96" r="4.5" fill="#cfccc3"/>
+  <rect class="ph2" x="128" y="88" width="200" height="16" rx="8"/>
+
+  <text class="f dim" x="68" y="152" font-size="13">나의 학습 진단</text>
+  <rect class="sub" x="68" y="164" width="200" height="150" rx="12"/>
+  <circle cx="168" cy="236" r="48" fill="none" stroke="#e0ddd5" stroke-width="14"/>
+  <path d="M168 188a48 48 0 1 1 -45.6 63" fill="none" stroke="#2a6070" stroke-width="14" stroke-linecap="round"/>
+  <text class="f ink" x="168" y="244" font-size="22" font-weight="800" text-anchor="middle">72%</text>
+
+  <text class="f dim" x="290" y="152" font-size="13">추천 학습</text>
+  <g>
+    <rect class="sub" x="290" y="164" width="200" height="44" rx="10"/>
+    <rect x="304" y="178" width="16" height="16" rx="4" fill="#2a6070"/>
+    <rect class="ph" x="330" y="181" width="110" height="10" rx="5"/>
+    <rect class="sub" x="290" y="217" width="200" height="44" rx="10"/>
+    <rect x="304" y="231" width="16" height="16" rx="4" fill="#9dbfc8"/>
+    <rect class="ph2" x="330" y="234" width="130" height="10" rx="5"/>
+    <rect class="sub" x="290" y="270" width="200" height="44" rx="10"/>
+    <rect x="304" y="284" width="16" height="16" rx="4" fill="#9dbfc8"/>
+    <rect class="ph2" x="330" y="287" width="96" height="10" rx="5"/>
+  </g>
+
+  <text class="f dim" x="68" y="344" font-size="13">오답노트</text>
+  <rect class="sub" x="68" y="356" width="422" height="84" rx="12"/>
+  <rect x="86" y="374" width="54" height="20" rx="10" fill="#fbeeee" stroke="#e3b6b6"/>
+  <text class="f" x="113" y="388" font-size="11" fill="#a35353" text-anchor="middle">다시 풀기</text>
+  <rect class="ph" x="152" y="379" width="180" height="10" rx="5"/>
+  <rect class="ph2" x="86" y="406" width="300" height="9" rx="4.5"/>
+  <rect class="ph2" x="86" y="422" width="220" height="9" rx="4.5"/>
+</g>
+
+<text class="f mut" x="540" y="96" font-size="16" font-weight="700">기획 PL</text>
+<g>
+  <rect class="pnl" x="540" y="108" width="216" height="96" rx="12"/>
+  <rect x="540" y="128" width="3" height="56" rx="1.5" fill="#2a6070"/>
+  <text class="f ink" x="562" y="146" font-size="18" font-weight="700">요구사항 추적</text>
+  <text class="f dim" x="562" y="172" font-size="14">요구사항 · 회의록 대조</text>
+</g>
+<g>
+  <rect class="pnl" x="540" y="220" width="216" height="96" rx="12"/>
+  <rect x="540" y="240" width="3" height="56" rx="1.5" fill="#2a6070"/>
+  <text class="f ink" x="562" y="258" font-size="18" font-weight="700">클릭 프로토타입</text>
+  <text class="f dim" x="562" y="284" font-size="14">AI 맞춤학습 · 오답노트</text>
+</g>
+<g>
+  <rect class="pnl" x="540" y="332" width="216" height="96" rx="12"/>
+  <rect x="540" y="352" width="3" height="56" rx="1.5" fill="#2a6070"/>
+  <text class="f ink" x="562" y="370" font-size="18" font-weight="700">작성 지침 · 검수</text>
+  <text class="f dim" x="562" y="396" font-size="14">기획팀 공통 기준</text>
+</g>
+</svg>

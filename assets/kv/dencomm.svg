@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" width="560" height="500" role="img" aria-label="음성인식 치과 차트 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:2}
+.ar{stroke:#b0aca2;stroke-width:2.5;fill:none}
+.wv{stroke:#2a6070;stroke-width:5;stroke-linecap:round}
+.wvd{stroke:#bab6ac;stroke-width:5;stroke-linecap:round}
+</style></defs>
+<rect width="560" height="500" fill="#f7f6f2"/>
+
+<rect class="pnl" x="60" y="42" width="440" height="112" rx="16"/>
+<text class="f mut" x="84" y="76" font-size="25" font-weight="600">의사 음성</text>
+<g transform="translate(0,4)">
+  <path class="wvd" d="M92 118v-14"/><path class="wvd" d="M110 124v-26"/>
+  <path class="wv" d="M128 132v-42"/><path class="wv" d="M146 138v-54"/>
+  <path class="wv" d="M164 128v-34"/><path class="wv" d="M182 140v-58"/>
+  <path class="wv" d="M200 122v-24"/><path class="wv" d="M218 136v-50"/>
+  <path class="wv" d="M236 130v-38"/><path class="wv" d="M254 142v-62"/>
+  <path class="wv" d="M272 126v-30"/><path class="wv" d="M290 138v-54"/>
+  <path class="wv" d="M308 130v-38"/><path class="wvd" d="M326 122v-24"/>
+  <path class="wvd" d="M344 128v-32"/><path class="wvd" d="M362 120v-18"/>
+  <path class="wvd" d="M380 126v-28"/><path class="wvd" d="M398 118v-14"/>
+  <path class="wvd" d="M416 124v-22"/><path class="wvd" d="M434 116v-12"/>
+  <path class="wvd" d="M452 122v-20"/><path class="wvd" d="M470 118v-14"/>
+</g>
+
+<path class="ar" d="M280 164v30"/><path class="ar" d="M270 186l10 12 10-12"/>
+
+<rect x="60" y="212" width="440" height="86" rx="16" fill="#ebf2f4" stroke="#9dbfc8" stroke-width="2.5"/>
+<text class="f" x="280" y="264" font-size="33" font-weight="800" fill="#2a6070" text-anchor="middle">OpenAI Whisper</text>
+
+<path class="ar" d="M280 306v30"/><path class="ar" d="M270 328l10 12 10-12"/>
+
+<rect class="pnl" x="60" y="354" width="440" height="126" rx="16"/>
+<text class="f ink" x="86" y="392" font-size="27" font-weight="700">치과 차트 자동 입력</text>
+<g>
+  <rect x="86" y="410" width="140" height="16" rx="8" fill="#c4c1b8"/>
+  <rect x="240" y="410" width="174" height="16" rx="8" fill="#e6e3db"/>
+  <rect x="86" y="440" width="112" height="16" rx="8" fill="#c4c1b8"/>
+  <rect x="212" y="440" width="202" height="16" rx="8" fill="#e6e3db"/>
+  <rect x="432" y="408" width="42" height="50" rx="9" fill="#e8f0f2" stroke="#a3c0c8" stroke-width="1.5"/>
+</g>
+</svg>

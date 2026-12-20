@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="간병인 매칭 통합 설계 도식">
+<defs><style>
+.f{font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+.ink{fill:#1e2328}.mut{fill:#5c646e}.dim{fill:#8b939d}
+.pnl{fill:#ffffff;stroke:#e2e0d9;stroke-width:1.5}
+.row{fill:#f2f1ec;stroke:#e4e2db;stroke-width:1}
+.ar{stroke:#b0aca2;stroke-width:2;fill:none}
+</style></defs>
+<rect width="800" height="500" fill="#f7f6f2"/>
+<text class="f mut" x="44" y="50" font-size="20" font-weight="600">B2B · B2C · 앱을 하나로 묶은 매칭 설계</text>
+
+<g>
+  <rect class="pnl" x="44" y="80" width="228" height="196" rx="14"/>
+  <text class="f ink" x="68" y="112" font-size="18" font-weight="700">간병 요청</text>
+  <rect class="row" x="68" y="128" width="180" height="34" rx="8"/>
+  <text class="f dim" x="82" y="150" font-size="14">지역 · 병원</text>
+  <rect class="row" x="68" y="170" width="180" height="34" rx="8"/>
+  <text class="f dim" x="82" y="192" font-size="14">기간 · 시간대</text>
+  <rect class="row" x="68" y="212" width="180" height="34" rx="8"/>
+  <text class="f dim" x="82" y="234" font-size="14">간병 난이도</text>
+</g>
+
+<path class="ar" d="M280 178h32m-10-7l10 7-10 7"/>
+
+<g>
+  <rect x="322" y="118" width="156" height="120" rx="16" fill="#ebf2f4" stroke="#9dbfc8" stroke-width="2.5"/>
+  <text class="f" x="400" y="168" font-size="23" font-weight="800" fill="#2a6070" text-anchor="middle">매칭 로직</text>
+  <text class="f dim" x="400" y="196" font-size="14" text-anchor="middle">조건 · 이력 · 평점</text>
+  <text class="f dim" x="400" y="218" font-size="14" text-anchor="middle">정확도 우선</text>
+</g>
+
+<path class="ar" d="M488 178h32m-10-7l10 7-10 7"/>
+
+<g>
+  <rect class="pnl" x="528" y="80" width="228" height="196" rx="14"/>
+  <text class="f ink" x="552" y="112" font-size="18" font-weight="700">간병인 후보</text>
+  <g>
+    <rect class="row" x="552" y="128" width="180" height="34" rx="8"/>
+    <circle cx="572" cy="145" r="9" fill="#dde7ea" stroke="#9dbfc8" stroke-width="1.5"/>
+    <rect x="590" y="140" width="72" height="10" rx="5" fill="#c4c1b8"/>
+    <text class="f" x="716" y="150" font-size="13" font-weight="700" fill="#2a6070" text-anchor="end">98%</text>
+  </g>
+  <g>
+    <rect class="row" x="552" y="170" width="180" height="34" rx="8"/>
+    <circle cx="572" cy="187" r="9" fill="#edebe5" stroke="#cfccc3" stroke-width="1.5"/>
+    <rect x="590" y="182" width="58" height="10" rx="5" fill="#dedbd3"/>
+    <text class="f dim" x="716" y="192" font-size="13" font-weight="700" text-anchor="end">91%</text>
+  </g>
+  <g>
+    <rect class="row" x="552" y="212" width="180" height="34" rx="8"/>
+    <circle cx="572" cy="229" r="9" fill="#edebe5" stroke="#cfccc3" stroke-width="1.5"/>
+    <rect x="590" y="224" width="66" height="10" rx="5" fill="#dedbd3"/>
+    <text class="f dim" x="716" y="234" font-size="13" font-weight="700" text-anchor="end">87%</text>
+  </g>
+</g>
+
+<path d="M400 246v40" stroke="#cfccc3" stroke-width="1.5" fill="none"/>
+<path d="M158 316v-30h484v30" stroke="#cfccc3" stroke-width="1.5" fill="none"/>
+<path d="M400 286v30" stroke="#cfccc3" stroke-width="1.5" fill="none"/>
+
+<g>
+  <rect class="pnl" x="44" y="316" width="228" height="82" rx="13"/>
+  <text class="f ink" x="158" y="352" font-size="18" font-weight="700" text-anchor="middle">B2B 관리 시스템</text>
+  <text class="f dim" x="158" y="376" font-size="14" text-anchor="middle">기존 운영 · 정산</text>
+</g>
+<g>
+  <rect class="pnl" x="286" y="316" width="228" height="82" rx="13"/>
+  <text class="f ink" x="400" y="352" font-size="18" font-weight="700" text-anchor="middle">B2C 신규 서비스</text>
+  <text class="f dim" x="400" y="376" font-size="14" text-anchor="middle">직접 신청 · 결제</text>
+</g>
+<g>
+  <rect class="pnl" x="528" y="316" width="228" height="82" rx="13"/>
+  <text class="f ink" x="642" y="352" font-size="18" font-weight="700" text-anchor="middle">사용자 앱</text>
+  <text class="f dim" x="642" y="376" font-size="14" text-anchor="middle">일지 · 알림</text>
+</g>
+</svg>

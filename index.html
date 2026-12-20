@@ -8,18 +8,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
   :root{
-    --bg:#08090d;
-    --bg-2:#0d0f16;
-    --panel:rgba(255,255,255,.045);
-    --panel-strong:rgba(255,255,255,.07);
-    --border:rgba(255,255,255,.09);
-    --border-hi:rgba(255,255,255,.16);
-    --ink:#eef1f7;
-    --muted:#a2a9ba;
-    --dim:#6f7688;
-    --cyan:#54e0e6;
-    --violet:#a488ff;
-    --grad:linear-gradient(100deg,#54e0e6 0%,#7cc7ff 45%,#a488ff 100%);
+    /* warm paper ground — low glare, easiest for long reading */
+    --bg:#f4f3ef;
+    --bg-2:#faf9f6;
+    --canvas:#f7f6f2;        /* matches the key-visual SVG canvas */
+    --surface:#ffffff;
+    --surface-2:#f2f1ec;
+    --border:#e4e2db;
+    --border-hi:#d2cfc7;
+    --ink:#1e2328;
+    --muted:#5c646e;
+    --dim:#8b939d;
+    --accent:#2a6070;        /* petrol blue — primary */
+    --accent-soft:#ebf2f4;
+    --accent-line:#9dbfc8;
+    --accent-2:#4e6e5d;      /* muted forest — public · data */
+    --grad:linear-gradient(100deg,#2a6070 0%,#3a7480 55%,#4e6e5d 100%);
+    --shadow:0 1px 2px rgba(30,35,40,.04),0 8px 24px -16px rgba(30,35,40,.18);
+    --shadow-hi:0 2px 4px rgba(30,35,40,.05),0 22px 48px -26px rgba(30,35,40,.3);
     --radius:20px;
     --maxw:1180px;
     --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic",sans-serif;
@@ -34,18 +40,17 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* ambient aurora background */
+  /* barely-there warm tint, no glow */
   body::before{
     content:"";position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(60% 50% at 78% 8%, rgba(164,136,255,.14), transparent 60%),
-      radial-gradient(55% 45% at 12% 22%, rgba(84,224,230,.10), transparent 60%),
-      radial-gradient(70% 60% at 50% 110%, rgba(124,199,255,.08), transparent 60%),
+      radial-gradient(60% 50% at 80% 6%, rgba(42,96,112,.05), transparent 62%),
+      radial-gradient(55% 45% at 10% 24%, rgba(78,110,93,.04), transparent 62%),
       var(--bg);
   }
   body::after{
-    content:"";position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none;
-    background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+    content:"";position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+    background-image:radial-gradient(rgba(30,35,40,.055) 1px, transparent 1px);
     background-size:44px 44px;
     mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
   }
@@ -56,54 +61,57 @@
 
   /* NAV */
   header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
-    background:rgba(8,9,13,.6);border-bottom:1px solid var(--border)}
+    background:rgba(244,243,239,.82);border-bottom:1px solid var(--border)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
   .logo span{font-weight:500;color:var(--muted)}
   nav.menu{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
   nav.menu a{transition:color .2s}
-  nav.menu a:hover{color:var(--ink)}
+  nav.menu a:hover{color:var(--accent)}
   .nav-cta{font-size:.85rem;padding:9px 16px;border:1px solid var(--border-hi);
-    border-radius:999px;color:var(--ink);transition:.2s;background:var(--panel)}
-  .nav-cta:hover{background:var(--panel-strong);border-color:var(--cyan)}
+    border-radius:999px;color:var(--ink);transition:.2s;background:var(--surface)}
+  .nav-cta:hover{border-color:var(--accent);color:var(--accent)}
   @media(max-width:760px){nav.menu{display:none}}
 
   /* HERO */
   .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
   .hero-img{position:absolute;inset:0;z-index:0}
-  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:.9}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:1}
   .hero-img::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,var(--bg) 12%,rgba(8,9,13,.72) 42%,rgba(8,9,13,.15) 78%,rgba(8,9,13,.55) 100%)}
+    background:linear-gradient(90deg,var(--bg) 10%,rgba(244,243,239,.88) 40%,rgba(244,243,239,.2) 72%,rgba(244,243,239,.55) 100%)}
   .hero-in{position:relative;z-index:2;width:100%}
   .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.82rem;color:var(--muted);
-    border:1px solid var(--border);background:var(--panel);padding:7px 15px;border-radius:999px;margin-bottom:26px}
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+    border:1px solid var(--border);background:var(--surface);padding:7px 15px;border-radius:999px;margin-bottom:26px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
   .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.06;letter-spacing:-.035em;font-weight:800}
   .hero h1 .sub{display:block;font-size:clamp(1.05rem,2.4vw,1.6rem);font-weight:600;color:var(--muted);
     letter-spacing:-.02em;margin-top:20px;line-height:1.45}
   .hero p.lede{margin-top:26px;max-width:560px;color:var(--muted);font-size:1.05rem}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
   .btn{padding:13px 24px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.22s;border:1px solid transparent}
-  .btn.primary{background:var(--grad);color:#06131a;box-shadow:0 8px 30px -8px rgba(84,224,230,.5)}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(124,180,255,.6)}
-  .btn.ghost{border-color:var(--border-hi);color:var(--ink);background:var(--panel)}
-  .btn.ghost:hover{border-color:var(--cyan);background:var(--panel-strong)}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -14px rgba(42,96,112,.9)}
+  .btn.primary:hover{background:#22505e;transform:translateY(-2px);box-shadow:0 16px 32px -16px rgba(42,96,112,.9)}
+  .btn.ghost{border-color:var(--border-hi);color:var(--ink);background:var(--surface)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  /* mobile: let the schematic recede so the headline owns the screen */
+  @media(max-width:760px){
+    .hero-img img{opacity:.5;object-position:62% center}
+    .hero-img::after{background:linear-gradient(180deg,rgba(244,243,239,.9) 0%,rgba(244,243,239,.7) 40%,rgba(244,243,239,.95) 100%)}
+  }
 
   /* SECTION */
   section{padding:100px 0}
   .sec-head{margin-bottom:52px;max-width:720px}
-  .sec-tag{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-tag{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.7rem);letter-spacing:-.03em;font-weight:800;margin-top:14px}
   .sec-head p{color:var(--muted);margin-top:16px;font-size:1.05rem}
 
   /* PROJECT GRID (bento) */
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
-  .card{grid-column:span 6;background:var(--panel);border:1px solid var(--border);
+  .card{grid-column:span 6;background:var(--surface);border:1px solid var(--border);
     border-radius:var(--radius);overflow:hidden;position:relative;transition:.3s;
-    display:flex;flex-direction:column}
-  .card:hover{border-color:var(--border-hi);transform:translateY(-4px);
-    box-shadow:0 24px 60px -30px rgba(124,180,255,.4)}
+    display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .card:hover{border-color:var(--border-hi);transform:translateY(-4px);box-shadow:var(--shadow-hi)}
   .card.feature{grid-column:span 6}
   .card.wide{grid-column:span 12}
 
@@ -113,7 +121,7 @@
   .ai-side{flex:.9 1 0;display:flex;flex-direction:column;gap:22px;min-width:0}
   .ai-side>.card{flex:1;min-height:0}
   .card.compact{flex-direction:row;align-items:stretch}
-  .card.compact .card-media{flex:0 0 41%;aspect-ratio:auto}
+  .card.compact .card-media{flex:0 0 41%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--border)}
   .card.compact .card-media img{object-position:center}
   .card.compact .card-body{padding:22px 24px;justify-content:center}
   .card.compact h3{font-size:1.14rem;line-height:1.32}
@@ -124,50 +132,50 @@
     .ai-split{flex-direction:column}
     .ai-main,.ai-side,.ai-side>.card{flex:0 0 auto}
     .card.compact{flex-direction:column}
-    .card.compact .card-media{flex:0 0 auto;aspect-ratio:16/10}
+    .card.compact .card-media{flex:0 0 auto;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--border)}
   }
-  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
-  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-  .card:hover .card-media img{transform:scale(1.05)}
-  .card-media::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 55%,rgba(8,9,13,.55) 100%)}
+  .ai-wide{margin-top:22px}
+  .card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--canvas);
+    border-bottom:1px solid var(--border)}
+  .card-media img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
+  .card:hover .card-media img{transform:scale(1.02)}
   .card.tall .card-media{aspect-ratio:9/13}
   .card-body{padding:26px 26px 28px;flex:1;display:flex;flex-direction:column}
   .card-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:.78rem;color:var(--dim)}
   .chip{font-size:.72rem;padding:4px 11px;border-radius:999px;border:1px solid var(--border);
-    color:var(--muted);background:rgba(255,255,255,.03)}
-  .chip.ai{border-color:rgba(84,224,230,.4);color:var(--cyan);background:rgba(84,224,230,.06)}
+    color:var(--muted);background:var(--surface-2)}
+  .chip.ai{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
   .card h3{font-size:1.32rem;letter-spacing:-.02em;font-weight:700;line-height:1.3}
   .card .role{font-size:.83rem;color:var(--dim);margin-top:6px}
   .card .desc{color:var(--muted);font-size:.96rem;margin-top:16px}
   .card .desc b{color:var(--ink);font-weight:600}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-  .tags span{font-size:.74rem;color:var(--dim);border:1px solid var(--border);padding:4px 10px;border-radius:8px}
+  .tags span{font-size:.74rem;color:var(--muted);border:1px solid var(--border);padding:4px 10px;border-radius:8px}
 
   /* wide split card */
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100%}
-  .split .card-media{aspect-ratio:auto;min-height:300px}
+  .split .card-media{aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--border)}
   .split .card-body{justify-content:center}
 
   @media(max-width:860px){
     .card,.card.feature{grid-column:span 12}
     .card.tall .card-media{aspect-ratio:16/11}
     .split{grid-template-columns:1fr}
-    .split .card-media{aspect-ratio:16/10;min-height:0}
+    .split .card-media{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--border)}
   }
 
   /* ARCHIVE */
   .archive{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);
-    background:var(--bg-2)}
+    background:var(--bg-2);box-shadow:var(--shadow)}
   .archive-bg{position:absolute;inset:0;z-index:0}
-  .archive-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
-  .archive-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,13,.75),rgba(8,9,13,.88))}
+  .archive-bg img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .archive-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,249,246,.58),rgba(250,249,246,.76))}
   .archive-in{position:relative;z-index:2;padding:48px 40px}
   .archive-in h3{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
   .archive-in .note{color:var(--muted);font-size:.95rem;margin-bottom:34px}
   .tl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 40px}
   .tl-item{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--border)}
-  .tl-year{font-variant-numeric:tabular-nums;font-weight:700;color:var(--cyan);font-size:.9rem;min-width:96px;flex-shrink:0}
+  .tl-year{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:.9rem;min-width:96px;flex-shrink:0}
   .tl-body{font-size:.92rem}
   .tl-body .t{font-weight:600}
   .tl-body .c{color:var(--dim);font-size:.82rem;margin-top:2px}
@@ -175,7 +183,7 @@
 
   /* ABOUT / SKILLS */
   .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px}
-  .about-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:34px}
+  .about-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
   .about-card h3{font-size:1.15rem;font-weight:700;margin-bottom:18px}
   .about-card p{color:var(--muted);font-size:1rem}
   .about-card p+p{margin-top:14px}
@@ -184,13 +192,13 @@
   .skill-group:last-child{margin-bottom:0}
   .skill-group .lbl{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
   .pills{display:flex;gap:9px;flex-wrap:wrap}
-  .pill{display:inline-flex;align-items:center;font-size:.86rem;padding:6px 8px 6px 15px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted)}
-  .pill.hot{border-color:transparent;background:linear-gradient(100deg,rgba(84,224,230,.16),rgba(164,136,255,.16));color:var(--ink);font-weight:600}
+  .pill{display:inline-flex;align-items:center;font-size:.86rem;padding:6px 8px 6px 15px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted)}
+  .pill.hot{border-color:var(--accent-line);background:var(--accent-soft);color:var(--ink);font-weight:600}
   .pill .lv{margin-left:9px;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;line-height:1.35}
-  .pill .lv.s{color:#08131a;background:linear-gradient(100deg,var(--cyan),var(--violet))}
-  .pill .lv.m{color:var(--muted);background:rgba(255,255,255,.07)}
+  .pill .lv.s{color:#fff;background:var(--accent)}
+  .pill .lv.m{color:var(--muted);background:#e6e3dc}
   .skill-note{font-size:.76rem;color:var(--dim);margin-top:16px}
-  .skill-note b{color:var(--cyan)}
+  .skill-note b{color:var(--accent)}
   @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
 
   /* CONTACT */
@@ -198,35 +206,33 @@
   .contact h2{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em;font-weight:800;line-height:1.15}
   .contact p{color:var(--muted);margin:22px auto 38px;max-width:520px;font-size:1.08rem}
   .contact .mail{display:inline-flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:600;
-    padding:16px 30px;border-radius:999px;border:1px solid var(--border-hi);background:var(--panel);transition:.22s}
-  .contact .mail:hover{border-color:var(--cyan);background:var(--panel-strong);transform:translateY(-2px)}
+    padding:16px 30px;border-radius:999px;border:1px solid var(--border-hi);background:var(--surface);transition:.22s;box-shadow:var(--shadow)}
+  .contact .mail:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-hi)}
 
   footer{border-top:1px solid var(--border);padding:34px 0;color:var(--dim);font-size:.85rem}
   .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   /* real-deliverable thumbnails — framed panel */
   .shots{margin-top:22px;padding:16px 16px 12px;border-radius:14px;
-    background:rgba(0,0,0,.24);border:1px solid var(--border);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    background:var(--canvas);border:1px solid var(--border)}
   .shots-label{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:13px;display:flex;align-items:center;gap:8px}
-  .shots-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .shots-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
   .shots-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-  .thumb{flex:0 0 auto;width:76px;height:134px;border-radius:10px;overflow:hidden;border:1px solid var(--border-hi);background:var(--bg-2);cursor:pointer;padding:0;transition:.2s;position:relative;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
-  .thumb::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
-  .thumb:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(84,224,230,.5)}
-  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;filter:brightness(.94) contrast(1.02);transition:filter .2s}
-  .thumb:hover img{filter:none}
+  .thumb{flex:0 0 auto;width:76px;height:134px;border-radius:10px;overflow:hidden;border:1px solid var(--border-hi);background:var(--surface);cursor:pointer;padding:0;transition:.2s;position:relative;box-shadow:0 4px 12px -8px rgba(30,35,40,.5)}
+  .thumb:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(42,96,112,.55)}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .thumb.land{width:200px;height:124px}
 
-  /* lightbox */
-  .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(4,5,8,.92);backdrop-filter:blur(8px)}
+  /* lightbox — neutral dark scrim so the light documents pop */
+  .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(30,35,40,.86);backdrop-filter:blur(8px)}
   .lb.open{display:flex}
-  .lb-img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 40px 90px -20px #000;border:1px solid var(--border-hi)}
-  .lb button{color:#fff;background:var(--panel-strong);border:1px solid var(--border-hi);cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
-  .lb button:hover{border-color:var(--cyan);background:rgba(84,224,230,.12)}
+  .lb-img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14)}
+  .lb button{color:var(--ink);background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.5);cursor:pointer;transition:.2s}
+  .lb button:hover{background:#fff;color:var(--accent)}
   .lb-close{position:absolute;top:20px;right:24px;font-size:1.5rem;line-height:1;width:46px;height:46px;border-radius:50%}
   .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:1.9rem;line-height:1;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
   .lb-prev{left:24px}.lb-next{right:24px}
-  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.88rem;background:var(--panel);padding:7px 15px;border-radius:999px;border:1px solid var(--border);pointer-events:none}
+  .lb-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--ink);font-size:.88rem;background:rgba(255,255,255,.92);padding:7px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
   @media(max-width:600px){.lb-nav{width:44px;height:44px;font-size:1.5rem}.lb-prev{left:10px}.lb-next{right:10px}.lb-close{top:12px;right:14px}}
 
   /* reveal */
@@ -253,13 +259,13 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-img"><img src="assets/hero.png" alt="" /></div>
+  <div class="hero-img"><img src="assets/kv/hero.svg" alt="" /></div>
   <div class="wrap hero-in">
     <span class="eyebrow"><span class="dot"></span> AI DATA · 전략기획팀 책임연구원</span>
     <h1>결국, <span class="grad-text">기획입니다.</span>
       <span class="sub">도구는 바뀌어도 본질은 그대로.</span>
     </h1>
-    <p class="lede">헬스케어·금융·교육을 넘나든 10년차 서비스 기획자, 오다환.</p>
+    <p class="lede">교육·AI·헬스케어·금융을 넘나든 11년차 서비스 기획자, 오다환.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#ai">AI 프로젝트 보기</a>
       <a class="btn ghost" href="#contact">연락하기</a>
@@ -278,12 +284,12 @@
     <div class="ai-split">
 
       <article class="card feature reveal ai-main">
-        <div class="card-media"><img src="assets/life-os-one.png" alt="Life OS.ONE" /></div>
+        <div class="card-media"><img src="assets/kv/life-os-one.svg" alt="Life OS.ONE" /></div>
         <div class="card-body">
           <div class="card-meta"><span class="chip ai">AI 프로덕트</span><span>AI DATA</span><span>·</span><span>2026.05 ~</span></div>
           <h3>Life OS.ONE — 초개인화 AI 생활 운영체제</h3>
-          <div class="role">자체 신규 프로덕트 · 0→1 기획 · PM/기획 100%</div>
-          <p class="desc">실생활 데이터를 근거로 아침·점심·저녁을 대화로 잇는 <b>LLM 기반 생활 비서 앱</b>을 0에서 기획. 메인을 <b>대화형 타임라인 UX</b>로 설계하고, Figma·Notion을 단일 기준(SSoT)으로 운영해 <b>클로즈 베타 시연</b>까지 이끌었습니다.</p>
+          <div class="role">사내 신사업 · 신규 AI 프로덕트 기획</div>
+          <p class="desc">실생활 데이터를 근거로 아침·점심·저녁을 대화로 잇는 <b>LLM 기반 생활 비서 앱</b>을 페르소나 정의부터 기획. 메인을 <b>대화형 타임라인 UX</b>로 설계하고, Figma·Notion을 단일 기준(SSoT)으로 운영해 <b>클로즈 베타 시연</b>까지 이끌었습니다.</p>
           <div class="tags"><span>대화형 UX</span><span>LLM</span><span>Figma</span><span>Notion SSoT</span><span>Claude Code</span></div>
           <div class="shots" data-gallery>
             <div class="shots-label">기획 · 하루를 잇는 대화형 타임라인 (와이어프레임)</div>
@@ -300,37 +306,50 @@
 
       <div class="ai-side">
         <article class="card compact reveal">
-          <div class="card-media"><img src="assets/ai-automation.png" alt="사내 AI 자동화" /></div>
+          <div class="card-media"><img src="assets/kv/ai-automation.svg" alt="사내 AI 자동화" /></div>
           <div class="card-body">
             <div class="card-meta"><span class="chip ai">AI 워크플로</span><span>AI DATA</span><span>·</span><span>2025.08 ~</span></div>
             <h3>사내 기획 자동화</h3>
-            <p class="desc"><b>Claude Code로 와이어프레임을 직접 생성</b>·Figma 연동. <b>LLM Wiki</b> 문서 체계로 다중 프로젝트를 동시에 소화. 기획 100%.</p>
-            <div class="tags"><span>Claude Code</span><span>LLM Wiki</span><span>자동화</span></div>
+            <p class="desc"><b>Claude Code–Figma 연동</b>으로 여러 사람이 반복하던 작업을 자동화. 사내 <b>UI 자동화 시스템</b>과 테스트·문서 자동화로 기획자가 사용자 고민에 집중하도록.</p>
+            <div class="tags"><span>Claude Code</span><span>Figma</span><span>KRDS 컴포넌트</span></div>
           </div>
         </article>
 
         <article class="card compact reveal">
-          <div class="card-media"><img src="assets/deepsales.png" alt="딥세일즈" /></div>
+          <div class="card-media"><img src="assets/kv/deepsales.svg" alt="딥세일즈" /></div>
           <div class="card-body">
-            <div class="card-meta"><span class="chip ai">AI 매칭</span><span>딥세일즈</span><span>·</span><span>2022.07 ~</span></div>
-            <h3>딥세일즈 — B2B AI 고객 매칭</h3>
-            <p class="desc"><b>AI 학습으로 회원사에 최적 고객을 매칭</b>하는 글로벌 서비스. 미국 <b>글로벌 UXUI 스탠다드</b>로 설계. PM 100%.</p>
-            <div class="tags"><span>AI 매칭</span><span>글로벌 UXUI</span><span>Axure</span></div>
+            <div class="card-meta"><span class="chip ai">AI 에이전트 전신</span><span>딥세일즈</span><span>·</span><span>2023.07 ~ 2025.03</span></div>
+            <h3>딥세일즈 — 해외 바이어 발굴 플랫폼</h3>
+            <p class="desc">현재 <b>해외 영업 AI 에이전트</b>로 발전한 서비스의 <b>초기 모델을 기획·런칭</b>. 제품팀 리더로 기획 2명 리드, 개발·디자인 7명과 협업.</p>
+            <div class="tags"><span>B2B 글로벌</span><span>런칭</span><span>Figma · Axure</span></div>
           </div>
         </article>
 
         <article class="card compact reveal">
-          <div class="card-media"><img src="assets/dencomm.png" alt="덴컴 음성인식 치과 차트" /></div>
+          <div class="card-media"><img src="assets/kv/dencomm.svg" alt="덴컴 음성인식 치과 차트" /></div>
           <div class="card-body">
-            <div class="card-meta"><span class="chip ai">음성 AI</span><span>덴컴</span><span>·</span><span>2022.09 ~ 2023.06</span></div>
+            <div class="card-meta"><span class="chip ai">음성 AI</span><span>덴컴</span><span>·</span><span>2022.08 ~ 2023.05</span></div>
             <h3>음성인식 치과 차트 시스템</h3>
-            <p class="desc"><b>OpenAI Whisper 음성인식</b>으로 소규모 치과의 <b>의사 단독 차팅</b>을 구현. PM·WireFrame 100%.</p>
+            <p class="desc">현 <b>덴트허브의 초기 모델</b>. <b>OpenAI Whisper</b>로 의사 단독 차팅을 구현하고 치과 1곳 파일럿까지. 기획 리더로 기획자 4명 리드.</p>
             <div class="tags"><span>OpenAI Whisper</span><span>헬스케어</span><span>Axure</span></div>
           </div>
         </article>
       </div>
 
     </div>
+
+    <article class="card wide reveal ai-wide">
+      <div class="split">
+        <div class="card-media"><img src="assets/kv/chaeum-ai.svg" alt="채움AI 교사용 생성형 AI" /></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="chip ai">생성형 AI 서비스</span><span>AI DATA · 충북교육청</span><span>·</span><span>2026.09 ~ 진행 중</span></div>
+          <h3>채움AI — 교사용 생성형 AI Assistant</h3>
+          <div class="role">기능 검수 체계 · AI 품질 · 보안 기준 기획</div>
+          <p class="desc">수업자료·PPT·HWPX를 만들어 주는 교사용 AI. 범용 API가 아니라 <b>구글 Gemma 3를 중심으로 Qwen 등 오픈소스 모델을 조합해 추가 학습한 자체 모델</b>입니다. 첫 프로토타입이 세종대왕을 모르던 단계부터 함께하며, <b>운영서버 전수 검수 170건</b>, 교과서 RAG 도입 검토, AI 보안대책과 응답 품질 기준 대응을 맡았고, 그 기준을 <b>'AI 기획 체크리스트'</b>로 정리했습니다.</p>
+          <div class="tags"><span>생성형 AI</span><span>RAG</span><span>Gemma 3</span><span>AI 품질 검수</span><span>AI 보안</span></div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -345,12 +364,34 @@
     <div class="grid">
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/sejong.png" alt="세종온라인학교" /></div>
+        <div class="card-media"><img src="assets/kv/dachaeum.svg" alt="다채움 2.5 AI 맞춤학습" /></div>
         <div class="card-body">
-          <div class="card-meta"><span class="chip">에듀테크 SI</span><span>AI DATA</span><span>·</span><span>2025.08 ~ 2026.01</span></div>
-          <h3>세종온라인학교 LMS 플랫폼 구축</h3>
-          <div class="role">프론트오피스 주요기능 기획 담당</div>
-          <p class="desc">교육과정·자원·시설·교강사 관리를 아우르는 온라인 학교 플랫폼. <b>학생·교사 주요기능 요구사항 분석과 기능 정의</b>, 화면설계서·UI 표준가이드, <b>설계감리 대응</b>, 인수시험계획서·운영자매뉴얼까지 담당했습니다.</p>
+          <div class="card-meta"><span class="chip">에듀테크 SI</span><span>AI DATA · 충북교육청</span><span>·</span><span>2026.10 ~ 진행 중</span></div>
+          <h3>다채움 2.5 — 교육 플랫폼 고도화</h3>
+          <div class="role">기획 PL</div>
+          <p class="desc">충북 교육 플랫폼의 <b>AI 맞춤학습·오답노트</b> 화면을 기획하고 HTML 클릭 프로토타입으로 검증. <b>요구사항 241개를 회의록과 대조·추적</b>하고 1차 감리 시정조치 7건을 마쳤으며, 기획팀 공통 '화면기획서 작성 지침'을 만들었습니다.</p>
+          <div class="tags"><span>기획 PL</span><span>AI 맞춤학습</span><span>프로토타입</span><span>요구사항 추적</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/kv/course-apply.svg" alt="충북 공동교육과정 수강신청시스템" /></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="chip">에듀테크 SI</span><span>AI DATA · 충북교육청</span><span>·</span><span>2025.10 ~ 2026.10</span></div>
+          <h3>충북 공동교육과정 수강신청시스템</h3>
+          <div class="role">FO 화면설계 · 테스트 · 매뉴얼</div>
+          <p class="desc">동시접속 5,000명 규모의 수강신청 플랫폼. <b>화면설계서 FO 68쪽·BO 111쪽</b>, FO 단위테스트 194건과 결함 27건 관리, <b>사용자 매뉴얼 4종 177장</b>을 만들었고, Claude Code로 기획서 기반 자동 테스트를 구성했습니다.</p>
+          <div class="tags"><span>화면설계</span><span>단위테스트</span><span>매뉴얼</span><span>테스트 자동화</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/kv/sejong.svg" alt="세종온라인학교" /></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="chip">에듀테크 SI</span><span>AI DATA</span><span>·</span><span>2025.08 ~ 운영 중</span></div>
+          <h3>세종온라인학교 LMS 구축 → 운영</h3>
+          <div class="role">프론트오피스 주요기능 기획 · 운영 기획</div>
+          <p class="desc">교육과정·자원·시설·교강사 관리를 아우르는 온라인 학교 플랫폼. <b>학생·교사 주요기능 요구사항 분석과 기능 정의</b>, 화면설계서·UI 표준가이드, <b>설계감리 대응</b>, 인수시험계획서·운영자매뉴얼까지 담당했고, 운영 전환 후에는 평가·출석 흐름 개선과 <b>문자 발송 서비스 교체 기획</b>을 맡고 있습니다.</p>
           <div class="tags"><span>요구사항 정의</span><span>화면설계</span><span>UI 표준</span><span>감리 대응</span></div>
           <div class="shots" data-gallery>
             <div class="shots-label">화면설계서 · FO 주요기능 (본인 작성)</div>
@@ -367,10 +408,10 @@
       </article>
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/semas.png" alt="소상공인시장진흥공단 데이터 플랫폼" /></div>
+        <div class="card-media"><img src="assets/kv/semas.svg" alt="소상공인시장진흥공단 데이터 플랫폼" /></div>
         <div class="card-body">
           <div class="card-meta"><span class="chip">데이터 플랫폼</span><span>AI DATA</span><span>·</span><span>2026.03 ~ 2026.04</span></div>
-          <h3>소상공인시장진흥공단 데이터 분석 플랫폼</h3>
+          <h3>소상공인 정책 데이터 분석 플랫폼</h3>
           <div class="role">대시보드·데이터 화면 기획</div>
           <p class="desc">휴폐업·금융·매출 <b>지수 대시보드</b>와 원천데이터 <b>4단계 파이프라인</b>, 연구데이터 다운로드 승인 워크플로를 화면 단위로 기획. 지표 정의와 <b>시각화 해석 규칙</b>까지 세우고, LLM Wiki식 단일 기준문서로 결정·이슈를 체계 관리했습니다.</p>
           <div class="tags"><span>데이터 시각화</span><span>대시보드</span><span>지표 정의</span><span>spec.md</span></div>
@@ -403,40 +444,40 @@
     <div class="grid">
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/aimmed.png" alt="에임메드 간병인 매칭" /></div>
+        <div class="card-media"><img src="assets/kv/aimmed.svg" alt="에임메드 간병인 매칭" /></div>
         <div class="card-body">
-          <div class="card-meta"><span class="chip">B2B2C</span><span>에임메드</span><span>·</span><span>2022.02 ~ 2022.11</span></div>
+          <div class="card-meta"><span class="chip">B2B2C</span><span>에임메드</span><span>·</span><span>2022.02 ~ 2022.07</span></div>
           <h3>간병인 매칭 시스템</h3>
-          <div class="role">PM 100% · WireFrame 100%</div>
+          <div class="role">요구사항 분석 · IA · 서비스 기획</div>
           <p class="desc">기존 B2B 시스템과 신규 B2C 서비스, 사용자 앱까지 아우르는 <b>통합 시스템 설계</b>. 데이터와 서비스의 정확도 증대에 중점을 뒀습니다.</p>
           <div class="tags"><span>통합 설계</span><span>매칭</span><span>앱 기획</span></div>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/influencer.png" alt="인플루언서 마케팅 플랫폼" /></div>
+        <div class="card-media"><img src="assets/kv/influencer.svg" alt="인플루언서 마케팅 플랫폼" /></div>
         <div class="card-body">
           <div class="card-meta"><span class="chip">마케팅 플랫폼</span><span>키스톤·윈썸</span><span>·</span><span>2020 ~ 2021</span></div>
           <h3>인플루언서 마케팅 플랫폼 · ERP</h3>
-          <div class="role">기획 100%</div>
+          <div class="role">기획 단독 수행 · 프로젝트 관리</div>
           <p class="desc"><b>팔로워 분석</b>과 <b>캠페인 정산</b>이 핵심. 허수가 많은 인플루언서 정보를 정확히 판단할 빅데이터 통계를 노출하고, 개발팀과 스크럼으로 기능별 기획을 진행했습니다.</p>
           <div class="tags"><span>빅데이터 통계</span><span>캠페인 정산</span><span>스크럼</span></div>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/kb-bank.png" alt="국민은행 비대면 채널" /></div>
+        <div class="card-media"><img src="assets/kv/kb-bank.svg" alt="국민은행 비대면 채널" /></div>
         <div class="card-body">
           <div class="card-meta"><span class="chip">금융</span><span>인픽스 · 국민은행</span><span>·</span><span>2020</span></div>
           <h3>국민은행 비대면 채널</h3>
-          <div class="role">서브 기획자 · 기획 15%</div>
+          <div class="role">비대면 태블릿 채널 서비스 기획</div>
           <p class="desc">기존 UX를 해치지 않으면서 <b>비대면으로 고객을 응대하는 태블릿 시스템</b>을 기획. 창구에서 받던 서비스를 편안하게 비대면으로 옮기는 데 초점을 뒀습니다.</p>
           <div class="tags"><span>금융 UX</span><span>비대면</span><span>태블릿</span></div>
         </div>
       </article>
 
       <article class="card reveal">
-        <div class="card-media"><img src="assets/kia.png" alt="기아자동차 글로벌사이트 · 딜카앱" /></div>
+        <div class="card-media"><img src="assets/kv/kia.svg" alt="기아자동차 글로벌사이트 · 딜카앱" /></div>
         <div class="card-body">
           <div class="card-meta"><span class="chip">모빌리티</span><span>인픽스</span><span>·</span><span>2018 ~ 2019</span></div>
           <h3>기아자동차 글로벌사이트 · 딜카 App</h3>
@@ -448,11 +489,11 @@
 
       <article class="card wide reveal">
         <div class="split">
-          <div class="card-media"><img src="assets/insurance-erp.png" alt="보험 ERP 수수료 시스템" /></div>
+          <div class="card-media"><img src="assets/kv/insurance-erp.svg" alt="보험 ERP 수수료 시스템" /></div>
           <div class="card-body">
             <div class="card-meta"><span class="chip">엔터프라이즈</span><span>엘자산·한솔·노블리지 외</span><span>·</span><span>2015 ~ 2017</span></div>
             <h3>보험사 ERP · 수수료 시스템</h3>
-            <div class="role">기획 100%</div>
+            <div class="role">구축 · 운영 기획</div>
             <p class="desc"><b>36개 보험사마다 다른 수수료 체계를 하나의 시스템에서 계산</b>하도록 설계한 수수료 엔진과 인사관리 ERP. 복잡한 수식이 필요한 시스템에서, 낯설고 어려운 문제를 어떻게 구조화해 푸는지를 배운 대표 경험입니다.</p>
             <div class="tags"><span>복잡 수식 설계</span><span>ERP</span><span>수수료 엔진</span><span>인사관리</span></div>
           </div>
@@ -472,15 +513,17 @@
       <p>2015년부터 SI·ERP·플랫폼을 거치며 매번 새로운 도메인과 팀에서 결과를 만들어 왔습니다.</p>
     </div>
     <div class="archive reveal">
-      <div class="archive-bg"><img src="assets/archive.png" alt="" /></div>
+      <div class="archive-bg"><img src="assets/kv/archive.svg" alt="" /></div>
       <div class="archive-in">
         <h3>Timeline</h3>
         <div class="note">2025.08 ~ 현재 · AI DATA (구 데이타이음) 재직중</div>
         <div class="tl">
-          <div class="tl-item"><div class="tl-year">2025 ~</div><div class="tl-body"><div class="t">AI DATA</div><div class="c">세종온라인학교 · 소상공인 데이터플랫폼 · Life OS.ONE · 사내 AI 자동화</div></div></div>
-          <div class="tl-item"><div class="tl-year">2022</div><div class="tl-body"><div class="t">딥세일즈 · 덴컴 · 에임메드</div><div class="c">AI 고객 매칭 · 음성인식 치과 차트 · 간병인 매칭</div></div></div>
+          <div class="tl-item"><div class="tl-year">2025 ~</div><div class="tl-body"><div class="t">AI DATA</div><div class="c">채움AI · 다채움 2.5 · 충북 공동교육과정 · 세종온라인학교 · Safe-I · 소상공인 · Life OS.ONE</div></div></div>
+          <div class="tl-item"><div class="tl-year">2025</div><div class="tl-body"><div class="t">판도플랫폼</div><div class="c">스크린골프장 무인 운영 시스템</div></div></div>
+          <div class="tl-item"><div class="tl-year">2023 ~ 2025</div><div class="tl-body"><div class="t">딥세일즈</div><div class="c">해외 바이어 발굴 플랫폼 · 제품팀 리더</div></div></div>
+          <div class="tl-item"><div class="tl-year">2022 ~ 2023</div><div class="tl-body"><div class="t">덴컴 · 에임메드</div><div class="c">음성인식 치과 차트 · 간병인 매칭</div></div></div>
           <div class="tl-item"><div class="tl-year">2021</div><div class="tl-body"><div class="t">인플루언서 마케팅 ERP · 가천대 총동문회 · 축구파이 App</div><div class="c">윈썸 · 가천대 · 올리브크리에이티브</div></div></div>
-          <div class="tl-item"><div class="tl-year">2020</div><div class="tl-body"><div class="t">국민은행 비대면 채널 · P2P 펀딩 · 인플루언서 플랫폼</div><div class="c">인픽스 · 머스트핀테크 · 키스톤마케팅</div></div></div>
+          <div class="tl-item"><div class="tl-year">2020</div><div class="tl-body"><div class="t">국민은행 비대면 채널 · P2P 펀딩 · 사이트 리뉴얼 · 인플루언서 플랫폼</div><div class="c">인픽스 · 머스트핀테크 · 와이어바알리 · 키스톤마케팅</div></div></div>
           <div class="tl-item"><div class="tl-year">2018 ~ 2019</div><div class="tl-body"><div class="t">기아자동차 글로벌사이트 · 딜카 App</div><div class="c">인픽스 · 기아자동차 · 현대캐피탈</div></div></div>
           <div class="tl-item"><div class="tl-year">2015 ~ 2017</div><div class="tl-body"><div class="t">보험사 ERP · 수수료 · 보장분석 시스템</div><div class="c">엘자산 · 한솔교육 · 노블리지 · A+에셋 · 처브라이프</div></div></div>
         </div>
